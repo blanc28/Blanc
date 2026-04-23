@@ -193,10 +193,10 @@ local espDefinitions = {
 	},
 	{
 		key = "Crates",
-		displayName = "Blanc2 ESP",
+		displayName = "Crates ESP",
 		icon = "zap-circle",
 		items = {
-			"Crate", "Military Keycard", 
+			"Crate", "Emerald Crate", 
 		},
 		colors = { fill = Color3.fromRGB(0, 45, 0),  outline = Color3.fromRGB(255, 255, 255), text = Color3.fromRGB(0, 255, 0) },
 	},
@@ -3006,7 +3006,7 @@ do -- Visuals Tab local scope (fixes >200 local registers error)
 		{ key = "Resource Lv1", text = "Resource Lv1 ESP",   tip = "Resource Lv1 (Cyan)" },
 		{ key = "Resource Lv2",     text = "Resource Lv2 ESP",        tip = "Resource Lv2 (Gold)" },
 		{ key = "Blanc",  text = "Blanc ESP",   tip = "Blanc (Purple)" },
-		{ key = "Blanc2",  text = "Blanc2 ESP",   tip = "Blanc2 (Purple)" },
+		{ key = "Crates",  text = "Crates ESP",   tip = "CratesCrates (Dark Green)" },
 	}
 	for _, d in ipairs(itemESPDefs) do
 		-- [FIX #4] Color picker chained to each category toggle for live color control
