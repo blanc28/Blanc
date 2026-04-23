@@ -286,14 +286,15 @@ for k in pairs(pickupItemSet) do table.insert(pickupItemNames, k) end
 table.sort(pickupItemNames)
 
 local structureNames = {
-	--"Ammo Crate", "Barbed Wire", "Bear Trap", "Boost Pad", "Electric Fence",
-	--"Farm Plot", "Fence", "Floodlight", "Gate", "Landmine", "Map", "Repair Drone",
-	--"Shelf", "Teleporter", "Time Machine", "Turret", "Wall", "Watchtower",
-	"Ammo Crate", "Emerald Crate", "Crate",
+	"Ammo Crate", "Barbed Wire", "Bear Trap", "Boost Pad", "Electric Fence",
+	"Farm Plot", "Fence", "Floodlight", "Gate", "Landmine", "Map", "Repair Drone",
+	"Shelf", "Teleporter", "Time Machine", "Turret", "Wall", "Watchtower",
+	"Scrap Pile", "Barrel",
+
 }
 
 local crateNames = {
-	"Emerald Crate", "Crate", "Ammo Crate",
+	"Default", "Super", "Emerald",
 }
 
 -- ============================================
