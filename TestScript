@@ -249,6 +249,7 @@ local extraItemCategories = {
 		"Emerald", "Gas Mask", "Power Armor Arm", "Power Armor Core",
 		"Radio Tower Part", "Blueprint", "Military Keycard", "Repair Hammer", "Suppressor"
 	},
+	Crates = { "Crate", "Emerald Crate" }, -- ESP categories
 }
 for catName, catItems in pairs(extraItemCategories) do
 	for _, itemName in ipairs(catItems) do
