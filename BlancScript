@@ -1,3 +1,15 @@
+-- https://gist.githubusercontent.com/blanc28/35f896dc2672f0b2bafb9d64708781aa/raw/216c44aab5b71f62308292b64ab0a3d30473a631/gistfile1.txt
+--loadstring(game:HttpGet("https://gist.githubusercontent.com/blanc28/35f896dc2672f0b2bafb9d64708781aa/raw/56224180004474874c629c2af4c7b7490b07b550/BlancScript.txt"))()
+
+--loadstring(game:HttpGet("https://gist.githubusercontent.com/blanc28/35f896dc2672f0b2bafb9d64708781aa/raw/8f36edc6d1fde2cdcb3eb919bfc49e40ae43ff2a/BlancScript.txt"))()
+--loadstring(game:HttpGet("..."))()
+--loadstring(game:HttpGet("https://gist.githubusercontent.com/blanc28/35f896dc2672f0b2bafb9d64708781aa/raw/140f23635f57e5326ffeffb726b50f1f630c8f69/BlancScript.txt"))()
+
+--[[
+    SPYMM v8.2 - Obsidian UI
+    Survive the Apocalypse
+]]
+
 -- ============================================
 -- SERVICES
 -- ============================================
@@ -235,10 +247,11 @@ end
 local extraItemCategories = {
 	Ammo = { "Ammo Box", "Long Ammo", "Medium Ammo", "Pistol Ammo", "Shells" },
 	Structures = {
-		"Ammo Crate", "Barbed Wire", "Bear Trap", "Boost Pad", "Electric Fence",
-		"Farm Plot", "Fence", "Floodlight", "Gate", "Landmine", "Map",
-		"Repair Drone", "Shelf", "Teleporter", "Time Machine", "Turret",
-		"Wall", "Watchtower"
+		"Crate", "Emerald Crate",
+		--"Ammo Crate", "Barbed Wire", "Bear Trap", "Boost Pad", "Electric Fence",
+		--"Farm Plot", "Fence", "Floodlight", "Gate", "Landmine", "Map",
+		--"Repair Drone", "Shelf", "Teleporter", "Time Machine", "Turret",
+		--"Wall", "Watchtower"
 	},
 	Consumables = { "Grenade", "Molotov" },
 	Backpacks = { "Basic Backpack", "Good Backpack", "Great Backpack" },
@@ -3006,7 +3019,7 @@ do -- Visuals Tab local scope (fixes >200 local registers error)
 		{ key = "Resource Lv1", text = "Resource Lv1 ESP",   tip = "Resource Lv1 (Cyan)" },
 		{ key = "Resource Lv2",     text = "Resource Lv2 ESP",        tip = "Resource Lv2 (Gold)" },
 		{ key = "Blanc",  text = "Blanc ESP",   tip = "Blanc (Purple)" },
-		{ key = "Crates",  text = "Crates ESP",   tip = "CratesCrates (Dark Green)" },
+		{ key = "Crates",  text = "Crates ESP",   tip = "Crates (Dark Green)" },
 	}
 	for _, d in ipairs(itemESPDefs) do
 		-- [FIX #4] Color picker chained to each category toggle for live color control
