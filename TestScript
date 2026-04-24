@@ -11,7 +11,7 @@ local Lighting = game:GetService("Lighting")
 local VirtualUser = game:GetService("VirtualUser")
 local TeleportService = game:GetService("TeleportService")  -- [ADDED v7.3] For Server Hop/Rejoin
 local HttpService = game:GetService("HttpService")  -- [ADDED v7.3] For Server Hop API requests
-
+local Debris = game:GetService("Debris")
 -- ============================================
 -- REMOTES (Comprehensive from ReplicatedStorage)
 -- ============================================
@@ -54,6 +54,66 @@ local Tabs = {
 	Misc = Window:AddTab("Misc", "settings"),
 	["UI Settings"] = Window:AddTab("UI Settings", "sliders-horizontal"),
 }
+
+-----------------------------------------------
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+	local Humanoid = Character:WaitForChild("Humanoid")
+	local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")
+
+	local DashTime = 0.5
+	local Amount = 100
+
+	local MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+
+	local Cooldown = false
+	local CooldownTime = 1
+
+	if not gameProcessed and input.KeyCode == Enum.KeyCode.Q and Cooldown == false then
+		Cooldown = true
+
+
+		local BodyVelocity = Instance.new("BodyVelocity")
+		BodyVelocity.Parent = Character.Torso or Character.UpperTorso
+		BodyVelocity.MaxForce = MaxForce
+		BodyVelocity.Velocity = HumanoidRootPart.CFrame.LookVector * Amount
+		Debris:AddItem(BodyVelocity, DashTime)
+
+		for _, v in pairs(Character:GetChildren()) do
+			if v:IsA("BasePart") then
+				local Attachment1 = Instance.new("Attachment", v)
+				Attachment1.Orientation = Vector3.new(-90, 0, 0)
+				Attachment1.Position = Vector3.new(0, 0.5, 0)
+
+				local Attachment2 = Instance.new("Attachment", v)
+				Attachment2.Orientation = Vector3.new(90, 0, 0)
+				Attachment2.Position = Vector3.new(0, -0.5, 0)
+
+				local Trail = Instance.new("Trail", v)
+				Trail.Attachment0 = Attachment1
+				Trail.Attachment1 = Attachment2
+				Trail.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+				Trail.Lifetime = 0.1
+
+				Debris:AddItem(Attachment1, DashTime)
+				Debris:AddItem(Attachment2, DashTime)
+				Debris:AddItem(Trail, DashTime)
+			end
+		end
+
+		local startTime = tick()
+
+		while tick() - startTime < DashTime do
+			BodyVelocity.Velocity = HumanoidRootPart.CFrame.LookVector * Amount
+			wait()
+		end
+
+		--task.wait(CooldownTime)
+		Cooldown = false
+
+	end
+end)
+-----------------------------------------------
 
 -- ============================================
 -- STATE VARIABLES
