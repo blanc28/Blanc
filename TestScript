@@ -76,8 +76,10 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		local BodyVelocity = Instance.new("BodyVelocity")
 		BodyVelocity.Parent = Character.Torso or Character.UpperTorso
 		BodyVelocity.MaxForce = MaxForce
-		BodyVelocity.Velocity = HumanoidRootPart.CFrame.LookVector * Amount
+		BodyVelocity.Velocity = HumanoidRootPart.CFrame.LookVector * Amount and 
+			HumanoidRootPart.CFrame.UpVector * Amount
 		Debris:AddItem(BodyVelocity, DashTime)
+	
 
 		for _, v in pairs(Character:GetChildren()) do
 			if v:IsA("BasePart") then
